@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagDidi Drive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='48' rx='14' fill='%23fffaf2'/%3E%3Crect x='9.5' y='9.5' width='45' height='45' rx='12.5' fill='none' stroke='%23d94f3d' stroke-width='3'/%3E%3Cpath d='M19 44V20h4.6l8.4 11.2L40.4 20H45v24h-4.8V28.1L32 38.7l-8.2-10.6V44z' fill='%2320323d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <span class="brand-badge-mark">M</span>
+      </div>
+      <div>
+        <p class="eyebrow">Drive du quotidien</p>
+        <h1>MagDidi Drive</h1>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#packs">Packs</a>
+      <a href="#reviews">Avis</a>
+      <a href="#faq">FAQ</a>
+      <a href="#panier">Panier</a>
+      <a href="#commande">Commande</a>
+    </nav>
+  </header>
+  <div id="adminBanner" class="admin-banner hidden"></div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Livraison a domicile</p>
+        <h2>MagDidi Drive, fais tes courses en ligne et fais-toi livrer chez toi</h2>
+        <p>
+          Une boutique simple pour commander des produits du quotidien avec
+          livraison sous 30 jours et paiement a la livraison.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogue" class="button primary">Voir les rayons</a>
+          <a href="#commande" class="button secondary">Passer commande</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="feature-card">
+          <span class="feature-label">Livraison</span>
+          <strong>Reception sous 30 jours maximum</strong>
+        </div>
+        <div class="feature-card">
+          <span class="feature-label">Paiement</span>
+          <strong>A la livraison</strong>
+        </div>
+        <div class="feature-card">
+          <span class="feature-label">Service</span>
+          <strong>Commande preparee puis expediee chez toi</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="filters" id="catalogue">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h3>Choisis un rayon</h3>
+      </div>
+      <div class="filter-stack">
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span>Recherche</span>
+            <input type="search" id="searchInput" placeholder="Chercher un produit ou une marque">
+          </label>
+          <label class="sort-box">
+            <span>Trier</span>
+            <select id="sortSelect">
+              <option value="default">Ordre du catalogue</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix decroissant</option>
+              <option value="name-asc">Nom A-Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button class="filter-chip active" data-category="all" type="button">Tous</button>
+          <button class="filter-chip" data-category="frais" type="button">Frais</button>
+          <button class="filter-chip" data-category="epicerie" type="button">Epicerie</button>
+          <button class="filter-chip" data-category="boissons" type="button">Boissons</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="catalogue" aria-label="Produits du catalogue">
+        <div id="productGrid" class="product-grid"></div>
+        <section class="lower-grid">
+          <section class="panel" id="packs">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Packs</p>
+                <h3>Idees de packs</h3>
+              </div>
+            </div>
+            <div id="packsList" class="packs-grid"></div>
+          </section>
+
+          <section class="panel" id="reviews">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Avis clients</p>
+                <h3>Ils laissent leur avis</h3>
+              </div>
+            </div>
+            <div id="reviewsSummary" class="reviews-summary"></div>
+            <div id="reviewsList" class="reviews-list"></div>
+            <form id="reviewForm" class="checkout-form review-form">
+              <label>
+                <span>Prenom</span>
+                <input type="text" name="reviewName" placeholder="Ex. Sarah" required>
+              </label>
+              <label>
+                <span>Note / 5</span>
+                <select name="reviewRating" required>
+                  <option value="5">5</option>
+                  <option value="4">4</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </label>
+              <label>
+                <span>Avis</span>
+                <textarea name="reviewText" rows="3" placeholder="Dis ce que tu as pense de ta commande." required></textarea>
+              </label>
+              <button class="button secondary" type="submit">Publier mon avis</button>
+            </form>
+          </section>
+
+          <section class="panel" id="faq">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">FAQ</p>
+                <h3>Questions frequentes</h3>
+              </div>
+            </div>
+            <div id="faqList" class="faq-list"></div>
+          </section>
+        </section>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel" id="panier">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Panier</p>
+              <h3>Ma commande</h3>
+            </div>
+            <div class="admin-actions">
+              <strong id="cartCount">0 article</strong>
+              <button type="button" id="clearCartButton" class="small-button">Vider</button>
+            </div>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="cart-summary">
+            <div><span>Sous-total</span><strong id="subtotalValue">0,00 EUR</strong></div>
+            <div><span>Livraison</span><strong>Gratuite</strong></div>
+            <div><span>Avantage roue</span><strong id="wheelDiscountValue">0,00 EUR</strong></div>
+            <div class="total-row"><span>Total</span><strong id="totalValue">0,00 EUR</strong></div>
+          </div>
+        </section>
+
+        <section class="panel" id="suggestionsPanel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Suggestions</p>
+              <h3>Tu pourrais aimer</h3>
+            </div>
+          </div>
+          <div id="suggestionsList" class="suggestions-list"></div>
+        </section>
+
+        <section class="panel" id="wheelPanel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Bonus</p>
+              <h3>Roue de chance</h3>
+            </div>
+          </div>
+          <p class="wheel-intro" id="wheelIntro">Commande verrouillee. Tourne la roue pour finaliser ta commande.</p>
+          <p class="wheel-copy">Des 4 EUR d'achats, tourne la roue une fois et decouvre ton bonus.</p>
+          <div class="wheel-area">
+            <div class="wheel-glow" id="wheelGlow"></div>
+            <div class="wheel-fireworks hidden" id="wheelFireworks">
+              <span class="firework firework-a"></span>
+              <span class="firework firework-b"></span>
+              <span class="firework firework-c"></span>
+              <span class="firework firework-d"></span>
+              <span class="firework firework-e"></span>
+              <span class="firework firework-f"></span>
+              <span class="firework firework-g"></span>
+              <span class="firework firework-h"></span>
+            </div>
+            <div class="wheel-orbit wheel-orbit-a"></div>
+            <div class="wheel-orbit wheel-orbit-b"></div>
+            <div class="wheel-spark wheel-spark-a"></div>
+            <div class="wheel-spark wheel-spark-b"></div>
+            <div class="wheel-spark wheel-spark-c"></div>
+            <div class="wheel-pointer"></div>
+            <div class="wheel-disc" id="wheelDisc">
+              <span class="wheel-slice-label slice-1">Perdu</span>
+              <span class="wheel-slice-label slice-2">-10%</span>
+              <span class="wheel-slice-label slice-3">Perdu</span>
+              <span class="wheel-slice-label slice-4">2 EUR</span>
+              <span class="wheel-slice-label slice-5">Perdu</span>
+              <span class="wheel-slice-label slice-6">-10%</span>
+            </div>
+          </div>
+          <button type="button" id="spinWheelButton" class="button primary full">Tourner la roue</button>
+          <div id="wheelMessage" class="confirmation hidden"></div>
+          <div id="wheelWarning" class="wheel-warning hidden">
+            Si tu enleves des articles apres le tirage, ton avantage sera perdu.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Infos</p>
+              <h3>MagDidi Drive</h3>
+            </div>
+          </div>
+          <div class="info-list">
+            <div><span>Adresse</span><strong>38 rue Jacques Kable, Strasbourg</strong></div>
+            <div><span>Livraison</span><strong>Sous 30 jours</strong></div>
+            <div><span>Paiement</span><strong>A la livraison</strong></div>
+          </div>
+        </section>
+
+        <section class="panel" id="commande">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Commande</p>
+              <h3>Infos de livraison</h3>
+            </div>
+          </div>
+          <form id="checkoutForm" class="checkout-form">
+            <label>
+              <span>Nom complet</span>
+              <input type="text" name="fullName" placeholder="Ex. Didi Cohen" required>
+            </label>
+            <label>
+              <span>Adresse de livraison</span>
+              <input type="text" name="address" placeholder="Ex. 12 rue des Fleurs" required>
+            </label>
+            <label>
+              <span>Ville</span>
+              <input type="text" name="city" placeholder="Ex. Strasbourg" required>
+            </label>
+            <label>
+              <span>Code d'achat</span>
+              <input type="text" name="purchaseCode" placeholder="Ex. MAGDIDI2026" required>
+            </label>
+            <label>
+              <span>Commentaire</span>
+              <textarea name="note" rows="3" placeholder="Ex. pas de bananes trop vertes"></textarea>
+            </label>
+            <div id="wheelNotice" class="wheel-notice hidden">
+              Cette commande depasse 4 EUR : apres validation, tu auras acces a la roue avant la confirmation finale.
+            </div>
+            <div id="orderPreview" class="order-preview">
+              <div class="order-preview-head">
+                <strong>Recapitulatif</strong>
+                <span id="previewItemCount">0 article</span>
+              </div>
+              <div id="previewItems" class="order-preview-items">Ajoute des produits pour voir le recapitulatif.</div>
+              <div class="order-preview-totals">
+                <div><span>Sous-total</span><strong id="previewSubtotal">0,00 EUR</strong></div>
+                <div><span>Avantage code</span><strong id="previewCodePromo">Aucun avantage</strong></div>
+                <div><span>Bonus roue</span><strong id="previewBonus">Aucun bonus</strong></div>
+                <div class="total-row"><span>Total a payer a la livraison</span><strong id="previewTotal">0,00 EUR</strong></div>
+              </div>
+            </div>
+            <button class="button primary full" type="submit">Valider la commande</button>
+          </form>
+          <div id="confirmationBox" class="confirmation hidden"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Acces commandes</p>
+              <h3>Consulter les commandes</h3>
+            </div>
+          </div>
+          <form id="adminAccessForm" class="checkout-form">
+            <label>
+              <span>Code d'acces</span>
+              <input type="password" id="adminCodeInput" placeholder="Entrer le code admin">
+            </label>
+            <button class="button secondary full" type="submit">Ouvrir l'historique</button>
+          </form>
+          <div id="adminMessage" class="confirmation hidden"></div>
+          <div id="ordersPanel" class="hidden">
+            <div class="panel-header orders-header">
+              <h3>Commandes enregistrees</h3>
+              <div class="admin-actions">
+                <button type="button" id="exportOrdersButton" class="small-button">Exporter CSV</button>
+                <button type="button" id="clearOrdersButton" class="small-button">Vider l'historique</button>
+                <button type="button" id="closeOrdersButton" class="small-button">Fermer</button>
+              </div>
+            </div>
+            <div class="admin-products">
+              <div class="panel-header orders-header">
+                <h3>Gestion des produits</h3>
+              </div>
+              <div class="admin-banner-editor">
+                <label>
+                  <span>Nouveau bandeau</span>
+                  <input type="text" id="adminBannerInput" placeholder="Ex. Promo speciale cette semaine">
+                </label>
+                <label>
+                  <span>Date de retrait automatique</span>
+                  <input type="date" id="adminBannerDateInput">
+                </label>
+                <div class="admin-actions">
+                  <button type="button" id="saveBannerButton" class="small-button">Ajouter le bandeau</button>
+                  <button type="button" id="clearBannerButton" class="small-button">Tout masquer</button>
+                </div>
+                <div id="adminBannerList" class="admin-banner-list"></div>
+              </div>
+              <div id="adminProductsList" class="admin-products-list"></div>
+            </div>
+            <div id="ordersList" class="cart-items"></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+  </main>
+
+  <div class="wheel-overlay hidden" id="wheelOverlay"></div>
+
+  <div class="chat-widget" id="chatWidget">
+    <button type="button" class="chat-toggle" id="chatToggle">Chat IA</button>
+    <section class="chat-panel hidden" id="chatPanel">
+      <div class="chat-header">
+        <div>
+          <p class="eyebrow">Assistant</p>
+          <h3>MagDidi IA</h3>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <article class="chat-bubble bot">
+          Bonjour, je peux t'aider pour la livraison, les codes d'achat, les promos, la roue ou ton panier.
+        </article>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Pose ta question..." autocomplete="off">
+        <button type="submit" class="button primary">Envoyer</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
